@@ -1,0 +1,83 @@
+{% load static %}
+
+{% if not comment.is_deleted %}
+    <div class="card comment-card mb-3" id="comment-{{ comment.id }}">
+        <div class="card-body">
+            <div class="comment-header">
+                <div>
+                    <strong class="comment-author">{{ comment.user.get_display_name }}</strong>
+                    <small class="comment-date ms-2">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+                <div class="comment-actions">
+                    {% if user.is_authenticated and not user.is_blocked and user != comment.user %}
+                        <button class="btn btn-sm btn-outline-secondary reply-btn"
+                                data-comment-id="{{ comment.id }}">
+                            Ответить
+                        </button>
+                    {% endif %}
+
+                    {% if user == comment.user or user.is_staff %}
+                        <button class="btn btn-sm btn-outline-danger delete-comment-btn"
+                                data-comment-id="{{ comment.id }}">
+                            🗑️
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="comment-content">
+                {{ comment.content|linebreaks }}
+            </div>
+
+            <div class="reply-form mt-3" id="reply-form-{{ comment.id }}" style="display: none;">
+                <form method="post"
+                      action="/news/{{ comment.news.slug }}/comment/"
+                      hx-post="/news/{{ comment.news.slug }}/comment/"
+                      hx-target="#comment-replies-{{ comment.id }}"
+                      hx-swap="beforeend"
+                      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                      hx-on::after-request="this.reset(); this.closest('.reply-form').style.display = 'none'; updateRepliesVisibility('{{ comment.id }}'); updateCommentsCount();">
+                    {% csrf_token %}
+                    <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                    <textarea name="content" class="form-control mb-2" rows="2"
+                              placeholder="Напишите ответ..."></textarea>
+                    <button type="submit" class="btn btn-sm btn-primary">Ответить</button>
+                    <button type="button" class="btn btn-sm btn-secondary cancel-reply">Отмена</button>
+                </form>
+            </div>
+
+            <div id="comment-replies-{{ comment.id }}" class="comment-replies mt-3">
+                {% with replies=comment.replies.all %}
+                    {% if replies %}
+                        {% with visible_replies=replies|slice:":2" %}
+                            {% for reply in visible_replies %}
+                                {% if not reply.is_deleted %}
+                                    {% include 'news/comment_item_with_replies.html' with comment=reply %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endwith %}
+
+                        {% if replies|length > 2 %}
+                            <div class="show-more-replies" id="show-more-{{ comment.id }}">
+                                <button class="btn btn-sm btn-link text-primary show-replies-btn"
+                                        data-comment-id="{{ comment.id }}"
+                                        onclick="showAllReplies('{{ comment.id }}')">
+                                    📄 Показать еще {{ replies|length|add:"-2" }} ответов
+                                </button>
+                            </div>
+                            <div id="hidden-replies-{{ comment.id }}" style="display: none;">
+                                {% with hidden_replies=replies|slice:"2:" %}
+                                    {% for reply in hidden_replies %}
+                                        {% if not reply.is_deleted %}
+                                            {% include 'news/comment_item_with_replies.html' with comment=reply %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endwith %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+{% endif %}

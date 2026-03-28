@@ -1,0 +1,90 @@
+{% load static %}
+<footer class="footer">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h6 class="mb-2 text-light">Мы в соцсетях</h6>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-youtube fs-5"></i>
+                    <span class="d-block small">YouTube</span>
+                </a>
+                <a href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-telegram fs-5"></i>
+                    <span class="d-block small">Telegram</span>
+                </a>
+                <a href="https://vk.com/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-vk fs-5"></i>
+                    <span class="d-block small">VK</span>
+                </a>
+                <a href="https://rutube.ru/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-play-circle fs-5"></i>
+                    <span class="d-block small">Rutube</span>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-facebook fs-5"></i>
+                    <span class="d-block small">Facebook</span>
+                </a>
+                <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-star fs-5"></i>
+                    <span class="d-block small">Max</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mb-3">
+            <h6 class="mb-2 text-light">📱 Скачайте приложение</h6>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-apple fs-5"></i>
+                    <span class="d-block small">App Store</span>
+                </a>
+                <a href="https://www.rustore.ru/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-android2 fs-5"></i>
+                    <span class="d-block small">RuStore</span>
+                </a>
+                <a href="https://chromewebstore.google.com/?hl=ru" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                    <i class="bi bi-browser-chrome fs-5"></i>
+                    <span class="d-block small">Google Store</span>
+                </a>
+            </div>
+        </div>
+
+        <hr class="my-2 opacity-25">
+
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <h6 class="text-uppercase text-light small mb-1">О проекте</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="/about/" class="text-secondary text-decoration-none">О нас</a></li>
+                    <li><a href="/contacts/" class="text-secondary text-decoration-none">Контакты</a></li>
+                    <li><a href="/terms/" class="text-secondary text-decoration-none">Правила</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-2">
+                <h6 class="text-uppercase text-light small mb-1">Пользователям</h6>
+                <ul class="list-unstyled small">
+                    {% if user.is_authenticated %}
+                        <li><a href="/profile/" class="text-secondary text-decoration-none">Мой профиль</a></li>
+                        <li><a href="/news/propose/" class="text-secondary text-decoration-none">Предложить новость</a></li>
+                    {% else %}
+                        <li><a href="/login/" class="text-secondary text-decoration-none">Вход</a></li>
+                        <li><a href="/register/" class="text-secondary text-decoration-none">Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-md-4 mb-2">
+                <h6 class="text-uppercase text-light small mb-1">Контакты</h6>
+                <ul class="list-unstyled small">
+                    <li><i class="bi bi-envelope me-1"></i> <a href="mailto:info@wordnews.ru" class="text-secondary text-decoration-none">info@wordnews.ru</a></li>
+                    <li><i class="bi bi-telephone me-1"></i> <a href="tel:+74951234567" class="text-secondary text-decoration-none">+7 (495) 123-45-67</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="my-2 opacity-25">
+
+        <div class="text-center small text-secondary">
+            <p class="mb-0">© {% now "Y" %} WordNews. Все права защищены. 18+</p>
+        </div>
+    </div>
+</footer>

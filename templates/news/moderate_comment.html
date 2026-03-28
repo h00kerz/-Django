@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">🔍 Модерация комментария</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h5>Информация о комментарии</h5>
+                        <hr>
+                        <p><strong>👤 Автор:</strong> {{ comment.user.username }}</p>
+                        <p><strong>📰 Новость:</strong>
+                            <a href="/news/{{ comment.news.slug }}/" target="_blank">{{ comment.news.title }}</a>
+                        </p>
+                        <p><strong>📅 Дата:</strong> {{ comment.created_at|date:"d.m.Y H:i" }}</p>
+                        <div class="border p-3 bg-light rounded">
+                            <strong>💬 Текст комментария:</strong>
+                            <div class="mt-2">{{ comment.content|linebreaks }}</div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Выберите действие:</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card border-success mb-2">
+                                        <div class="card-body text-center">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio"
+                                                       name="status" value="approved"
+                                                       id="status_approved" required>
+                                                <label class="form-check-label text-success" for="status_approved">
+                                                    <span class="fs-4">✅</span>
+                                                    <h6 class="mt-2">Одобрить</h6>
+                                                    <p class="small text-muted mb-0">Комментарий будет опубликован</p>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-danger mb-2">
+                                        <div class="card-body text-center">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio"
+                                                       name="status" value="rejected"
+                                                       id="status_rejected">
+                                                <label class="form-check-label text-danger" for="status_rejected">
+                                                    <span class="fs-4">❌</span>
+                                                    <h6 class="mt-2">Отклонить</h6>
+                                                    <p class="small text-muted mb-0">Комментарий не будет опубликован</p>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3" id="reason_block" style="display: none;">
+                            <label for="moderation_reason" class="form-label fw-bold">Причина отклонения:</label>
+                            <textarea name="moderation_reason" id="moderation_reason"
+                                      class="form-control" rows="3"
+                                      placeholder="Укажите причину, по которой комментарий отклоняется..."></textarea>
+                            <div class="form-text text-muted">Причина будет видна только модераторам</div>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-between">
+                            <a href="/moderation/comments/" class="btn btn-secondary">← Вернуться в очередь</a>
+                            <button type="submit" class="btn btn-primary">Применить решение</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const statusApproved = document.getElementById('status_approved');
+    const statusRejected = document.getElementById('status_rejected');
+    const reasonBlock = document.getElementById('reason_block');
+
+    function updateReasonBlock() {
+        if (statusRejected.checked) {
+            reasonBlock.style.display = 'block';
+        } else {
+            reasonBlock.style.display = 'none';
+        }
+    }
+
+    statusApproved.addEventListener('change', updateReasonBlock);
+    statusRejected.addEventListener('change', updateReasonBlock);
+    updateReasonBlock();
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        if (statusRejected.checked) {
+            const reason = document.getElementById('moderation_reason').value.trim();
+            if (!reason) {
+                e.preventDefault();
+                alert('Пожалуйста, укажите причину отклонения комментария');
+            } else if (!confirm('Вы уверены, что хотите ОТКЛОНИТЬ этот комментарий?')) {
+                e.preventDefault();
+            }
+        } else if (statusApproved.checked) {
+            if (!confirm('Вы уверены, что хотите ОДОБРИТЬ этот комментарий?')) {
+                e.preventDefault();
+            }
+        }
+    });
+</script>
+{% endblock %}

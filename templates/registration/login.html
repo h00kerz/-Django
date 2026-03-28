@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i> Вход в аккаунт</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                Неверное имя пользователя или пароль.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label fw-semibold">
+                                <i class="bi bi-person me-1"></i> Имя пользователя
+                            </label>
+                            <input type="text" name="username" class="form-control" id="id_username"
+                                   placeholder="Введите имя пользователя" required autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label fw-semibold">
+                                <i class="bi bi-lock me-1"></i> Пароль
+                            </label>
+                            <input type="password" name="password" class="form-control" id="id_password"
+                                   placeholder="Введите пароль" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i> Войти
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="/password-reset/" class="text-decoration-none small">
+                                <i class="bi bi-question-circle me-1"></i> Забыли пароль?
+                            </a>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="text-center">
+                            <p class="mb-2 text-muted">Нет аккаунта?</p>
+                            <a href="/register/" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-person-plus me-2"></i> Зарегистрироваться
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="page-content">
+                <h1 class="mb-4"><i class="bi bi-envelope-paper me-2"></i> Контакты</h1>
+
+                <h5><i class="bi bi-envelope me-2 text-primary"></i> Email</h5>
+                <p><a href="mailto:info@wordnews.ru">info@wordnews.ru</a></p>
+
+                <h5 class="mt-4"><i class="bi bi-telephone me-2 text-primary"></i> Телефон</h5>
+                <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+
+                <h5 class="mt-4"><i class="bi bi-geo-alt me-2 text-primary"></i> Адрес</h5>
+                <p>г. Краснодар, ул. Новостная, д. 1</p>
+
+                <h5 class="mt-4"><i class="bi bi-share me-2 text-primary"></i> Социальные сети</h5>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="https://www.youtube.com/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-youtube me-1"></i> YouTube
+                    </a>
+                    <a href="https://web.telegram.org/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-telegram me-1"></i> Telegram
+                    </a>
+                    <a href="https://vk.com/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-vk me-1"></i> VK
+                    </a>
+                    <a href="https://max.ru/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-star me-1"></i> MAX
+                    </a>
+                    <a href="https://rutube.ru/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-play-circle me-1"></i> RuTube
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-facebook me-1"></i> Facebook
+                    </a>
+                </div>
+
+                <h5 class="mt-4"><i class="bi bi-clock me-2 text-primary"></i> Режим работы</h5>
+                <p>Поддержка: 10:00 - 19:00 (пн-пт)<br>
+                Пресс-служба: круглосуточно</p>
+
+                <hr>
+                <p class="text-muted"><i class="bi bi-chat-heart me-2"></i> Мы всегда рады вашим предложениям и обратной связи!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

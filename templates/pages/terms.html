@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="page-content">
+                <h1 class="mb-4"><i class="bi bi-file-text me-2"></i> Правила использования</h1>
+
+                <h5><i class="bi bi-info-circle me-2 text-primary"></i> 1. Общие положения</h5>
+                <p>Используя сайт WordNews, вы соглашаетесь с данными правилами.</p>
+
+                <h5 class="mt-4"><i class="bi bi-newspaper me-2 text-primary"></i> 2. Публикация новостей</h5>
+                <ul>
+                    <li>Новости должны соответствовать тематике сайта</li>
+                    <li>Запрещена публикация недостоверной информации</li>
+                    <li>Автор несет ответственность за содержание своей новости</li>
+                    <li>Все новости проходят модерацию перед публикацией</li>
+                </ul>
+
+                <h5 class="mt-4"><i class="bi bi-chat-dots me-2 text-primary"></i> 3. Комментарии</h5>
+                <ul>
+                    <li>Запрещены оскорбления и грубость</li>
+                    <li>Не допускается спам и реклама</li>
+                    <li>Комментарии с запрещенными словами отклоняются</li>
+                    <li>Администрация оставляет право удалять комментарии</li>
+                </ul>
+
+                <h5 class="mt-4"><i class="bi bi-shield-lock me-2 text-primary"></i> 4. Блокировка пользователей</h5>
+                <p>Нарушение правил может привести к временной или постоянной блокировке аккаунта.</p>
+
+                <h5 class="mt-4"><i class="bi bi-copyright me-2 text-primary"></i> 5. Интеллектуальная собственность</h5>
+                <p>Все материалы на сайте защищены авторским правом. Копирование без ссылки на источник запрещено.</p>
+
+                <h5 class="mt-4"><i class="bi bi-arrow-repeat me-2 text-primary"></i> 6. Изменение правил</h5>
+                <p>Администрация оставляет право изменять правила в любое время без предварительного уведомления.</p>
+
+                <hr>
+                <p class="text-muted"><i class="bi bi-calendar me-2"></i> Дата последнего обновления: {% now "d.m.Y" %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% load static %}
+
+{% if not comment.is_deleted %}
+    <div class="card comment-card mb-3" id="comment-{{ comment.id }}">
+        <div class="card-body">
+            <div class="comment-header">
+                <div>
+                    <strong class="comment-author">{{ comment.user.username }}</strong>
+                    <small class="comment-date ms-2">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+                <div class="comment-actions">
+                    {% if user.is_authenticated and not user.is_blocked and user != comment.user %}
+                        <button class="btn btn-sm btn-outline-secondary reply-btn"
+                                data-comment-id="{{ comment.id }}">
+                            Ответить
+                        </button>
+                    {% endif %}
+
+                    {% if user == comment.user or user.is_staff %}
+                        <button class="btn btn-sm btn-outline-danger delete-comment-btn"
+                                data-comment-id="{{ comment.id }}">
+                            🗑️
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="comment-content">
+                {{ comment.content|linebreaks }}
+            </div>
+
+            <div class="reply-form mt-3" id="reply-form-{{ comment.id }}" style="display: none;">
+                <form method="post"
+                      action="/news/{{ comment.news.slug }}/comment/"
+                      hx-post="/news/{{ comment.news.slug }}/comment/"
+                      hx-target="#comment-replies-{{ comment.id }}"
+                      hx-swap="beforeend"
+                      hx-on::after-request="this.reset(); this.closest('.reply-form').style.display = 'none';">
+                    {% csrf_token %}
+                    <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                    <textarea name="content" class="form-control mb-2" rows="2"
+                              placeholder="Напишите ответ..."></textarea>
+                    <button type="submit" class="btn btn-sm btn-primary">Ответить</button>
+                    <button type="button" class="btn btn-sm btn-secondary cancel-reply">Отмена</button>
+                </form>
+            </div>
+
+            <div id="comment-replies-{{ comment.id }}" class="comment-replies mt-3">
+                {% if comment.replies.exists %}
+                    {% for reply in comment.replies.all %}
+                        {% if not reply.is_deleted %}
+                            {% include 'news/comment_item.html' with comment=reply %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}

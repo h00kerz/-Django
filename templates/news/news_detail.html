@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link href="{% static 'css/news.css' %}" rel="stylesheet">
+    <link href="{% static 'css/comments.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/news_detail.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <article class="news-article">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                <li class="breadcrumb-item">
+                    <a href="/category/{{ news.category.slug }}/">{{ news.category.name }}</a>
+                </li>
+                <li class="breadcrumb-item active">{{ news.title|truncatechars:50 }}</li>
+            </ol>
+        </nav>
+
+        <h1 class="display-5 fw-bold mb-3">{{ news.title }}</h1>
+        <div class="news-meta mb-4 pb-2 border-bottom">
+            <span class="me-3">📅 {{ news.published_at|date:"d.m.Y H:i" }}</span>
+            <span class="me-3">📁 {{ news.category.name }}</span>
+            <span>✍️ {{ news.author.get_display_name|default:"Администрация" }}</span>
+        </div>
+
+        {% if news.image %}
+            <div class="text-center mb-4">
+                <img src="{{ news.image.url }}"
+                     class="img-fluid rounded shadow-sm"
+                     alt="{{ news.title }}"
+                     style="max-width: 100%; height: auto;">
+            </div>
+        {% endif %}
+
+        <div class="news-content fs-5 lh-lg mb-5">
+            {{ news.content|linebreaks }}
+        </div>
+
+        <div class="mb-4">
+            {% if is_pending %}
+                <div class="alert alert-warning">
+                    ⚠️ Эта новость находится на модерации. Она будет опубликована после проверки модератором.
+                </div>
+                {% if user == news.author %}
+                    <div class="d-flex gap-2">
+                        <a href="/news/{{ news.slug }}/edit/" class="btn btn-outline-primary">
+                            ✏️ Редактировать
+                        </a>
+                        <form method="post" action="/news/{{ news.id }}/withdraw/" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger"
+                                onclick="return confirm('Вы уверены, что хотите отозвать новость с модерации?')">
+                                🗑️ Отозвать
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        {% if not is_pending %}
+            <div class="d-flex gap-3 mb-5 p-3 bg-light rounded" id="reaction-block">
+                <button class="btn {% if user_reaction == 1 %}btn-primary{% else %}btn-outline-primary{% endif %} reaction-btn"
+                        data-news-id="{{ news.id }}"
+                        data-value="1">
+                    👍 <span id="likes-count">{{ likes_count }}</span>
+                </button>
+                <button class="btn {% if user_reaction == -1 %}btn-danger{% else %}btn-outline-danger{% endif %} reaction-btn"
+                        data-news-id="{{ news.id }}"
+                        data-value="-1">
+                    👎 <span id="dislikes-count">{{ dislikes_count }}</span>
+                </button>
+            </div>
+        {% endif %}
+
+        {% if not is_pending %}
+            <div class="comments-section mt-5">
+                <h3 class="mb-4">💬 Комментарии (<span id="comments-count">{{ comments|length }}</span>)</h3>
+                {% if user.is_authenticated and not user.is_blocked %}
+                     <div class="card mb-4" id="comment-form-container">
+                        <div class="card-body">
+                            <div id="comment-form-message"></div>
+                            <form id="comment-form"
+                                  hx-post="/news/{{ news.slug }}/comment/"
+                                  hx-target="#comment-form-message"
+                                  hx-swap="innerHTML"
+                                  hx-on::after-request="if(event.detail.successful) { this.reset(); updateCommentsCount(); }">
+                                {% csrf_token %}
+                                <input type="hidden" name="parent_id" value="">
+                                <textarea name="content" class="form-control mb-2" rows="3"
+                                          placeholder="Напишите комментарий..." required></textarea>
+                                <button type="submit" class="btn btn-primary">Отправить</button>
+                            </form>
+                        </div>
+                    </div>
+                {% elif user.is_blocked %}
+                    <div class="alert alert-warning">
+                        ⚠️ Вы заблокированы и не можете оставлять комментарии.
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        🔐 <a href="/login/">Войдите, чтобы оставить комментарий.</a>
+                    </div>
+                {% endif %}
+
+                <div id="comments-list">
+                    {% for comment in comments %}
+                        {% if comment.status == 'approved' %}
+                            {% include 'news/comment_item_with_replies.html' with comment=comment %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

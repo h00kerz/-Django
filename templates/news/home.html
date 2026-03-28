@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">Последние новости</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for news_item in news_list %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if news_item.image %}
+                        <img src="{{ news_item.image.url }}" class="card-img-top" alt="{{ news_item.title }}"
+                             style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                             style="height: 200px;">
+                            <span class="text-muted">Нет изображения</span>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ news_item.category.name }}</span>
+                        <h5 class="card-title">
+                            {% if news_item.slug %}
+                                <a href="/news/{{ news_item.slug }}/" class="text-decoration-none text-dark">
+                                    {{ news_item.title }}
+                                </a>
+                            {% else %}
+                                <span class="text-muted">{{ news_item.title }}</span>
+                            {% endif %}
+                        </h5>
+                        <p class="card-text text-muted small">
+                            {{ news_item.published_at|date:"d.m.Y H:i" }} | {{ news_item.author.get_display_name|default:"Админ" }}
+                        </p>
+                        <p class="card-text">{{ news_item.content|truncatewords:30|striptags }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="text-muted small">
+                                👍 {{ news_item.get_likes_count }} лайков
+                                {% if news_item.get_dislikes_count > 0 %}
+                                    | 👎 {{ news_item.get_dislikes_count }}
+                                {% endif %}
+                            </div>
+                            <a href="/news/{{ news_item.slug }}/" class="btn btn-outline-primary btn-sm">
+                                Читать далее →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Новостей пока нет. Зайдите в профиль чтобы добавить новость.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">← Предыдущая</a>
+                    </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Следующая →</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}
